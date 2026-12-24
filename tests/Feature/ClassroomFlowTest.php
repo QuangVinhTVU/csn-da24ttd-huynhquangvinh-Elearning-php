@@ -651,9 +651,12 @@ class ClassroomFlowTest extends TestCase
         $this->actingAs($teacher)->get('/admin/users')->assertForbidden();
         $this->actingAs($student)->get('/admin/courses')->assertForbidden();
 
-        // Admin xem dashboard, danh sách tài khoản, khóa học
+        // Admin xem dashboard, danh sách tài khoản (thứ tự: Admin -> Giảng viên -> Học viên), khóa học
         $this->actingAs($admin)->get('/')->assertOk()->assertSee('Bảng Điều Khiển Quản Trị');
-        $this->actingAs($admin)->get('/admin/users')->assertOk();
+        $this->actingAs($admin)
+            ->get('/admin/users')
+            ->assertOk()
+            ->assertSeeInOrder([$admin->email, $teacher->email, $student->email]);
         $this->actingAs($admin)->get('/admin/courses')->assertOk();
 
         // Admin tạo GV và SV

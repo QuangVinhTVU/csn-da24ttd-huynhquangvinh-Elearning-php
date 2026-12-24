@@ -64,7 +64,11 @@ class User extends Authenticatable
             default => 'SV',
         };
 
-        return $prefix.str_pad((string) $this->id, 3, '0', STR_PAD_LEFT);
+        $number = $this->isAdmin()
+            ? max(1, self::where('role', self::ROLE_ADMIN)->where('id', '<=', $this->id)->count())
+            : $this->id;
+
+        return $prefix.str_pad((string) $number, 3, '0', STR_PAD_LEFT);
     }
 
     public function isAdmin(): bool

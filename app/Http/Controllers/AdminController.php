@@ -51,7 +51,10 @@ class AdminController extends Controller
             });
         }
 
-        $users = $query->latest()->get();
+        $users = $query
+            ->orderByRaw("CASE role WHEN 'admin' THEN 1 WHEN 'teacher' THEN 2 ELSE 3 END")
+            ->orderBy('id')
+            ->get();
 
         return view('admin.users', compact('users', 'role', 'search'));
     }

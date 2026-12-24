@@ -50,9 +50,9 @@
     <div class="course-filter-toolbar">
         <div class="filter-categories">
             <a href="{{ route('admin.users.index') }}" class="filter-btn {{ $role === 'all' ? 'active' : '' }}">Tất cả</a>
+            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="filter-btn {{ $role === 'admin' ? 'active' : '' }}">Quản trị viên</a>
             <a href="{{ route('admin.users.index', ['role' => 'teacher']) }}" class="filter-btn {{ $role === 'teacher' ? 'active' : '' }}">Giảng viên</a>
             <a href="{{ route('admin.users.index', ['role' => 'student']) }}" class="filter-btn {{ $role === 'student' ? 'active' : '' }}">Học viên</a>
-            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="filter-btn {{ $role === 'admin' ? 'active' : '' }}">Quản trị viên</a>
         </div>
 
         <form method="GET" action="{{ route('admin.users.index') }}" class="filter-search-sort">
